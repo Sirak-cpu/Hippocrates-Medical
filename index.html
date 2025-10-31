@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./output.css" rel="stylesheet" />
+
+    <title>Medical Equipment Solutions</title>
+    <link rel="icon" type="image/png" href="./Logo/Logo.png" />
+  </head>
+  <body>
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 w-full bg-white/30 backdrop-blur-lg rounded-b-2xl shadow-md text-black p-4 z-50 transition-all duration-300"
+    >
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <!-- Left side: Logo -->
+        <div class="flex items-center">
+          <img
+            src="./Logo/Logo.png"
+            alt="Logo"
+            class="h-10 w-10 border-2 border-white rounded-full"
+          />
+        </div>
+
+        <!-- Hamburger button (only visible on small screens) -->
+        <button
+          id="menu-btn"
+          class="md:hidden text-white font-extrabold focus:outline-none transition-colors duration-300"
+        >
+          <span id="hamburger-icon" class="block">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </span>
+          <span id="close-icon" class="hidden">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Right side: Links -->
+        <div id="menu" class="hidden text-2xl md:flex space-x-6 font-medium">
+          <a
+            href="#gallery"
+            class="hover:text-green-600 transition-colors text-black"
+            >Products</a
+          >
+          <a
+            href="#about-us"
+            class="hover:text-green-600 transition-colors text-black"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="hover:text-green-600 transition-colors text-black"
+            >Contact</a
+          >
+          <a
+            id="galleryBtn"
+            href="#gallerySection"
+            class="hover:text-green-600 transition-colors text-black"
+            onclick="toggleGallery(event)"
+          >
+            Gallery
+          </a>
+          <a
+            href="#"
+            class="relative bg-green-500 px-3 py-1 rounded hover:bg-green-600 text-black transition-colors cursor-pointer"
+            onclick="togglePerformaPanel(event)"
+          >
+            Performa
+            <span
+              id="performaBadge"
+              class="absolute -top-2 -right-2 bg-red-600 text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center"
+            >
+              0
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden flex-col items-center space-y-2 mt-3 bg-blue-500 backdrop-blur-md rounded-xl py-4 shadow-md"
+      >
+        <a
+          href="#gallery"
+          class="block mx-auto w-3/4 text-center px-4 py-2 rounded hover:bg-green-100 transition text-white"
+          >Products</a
+        >
+        <a
+          href="#about-us"
+          class="block mx-auto w-3/4 text-center px-4 py-2 rounded hover:bg-green-100 transition text-white"
+          >About</a
+        >
+        <a
+          href="#contact"
+          class="block mx-auto w-3/4 text-center px-4 py-2 rounded hover:bg-green-100 transition text-white"
+          >Contact</a
+        >
+        <a
+          id="galleryBtnMobile"
+          href="#gallerySection"
+          class="block mx-auto w-3/4 text-center px-4 py-2 rounded hover:bg-green-100 transition text-white"
+          onclick="toggleGallery(event)"
+        >
+          Gallery
+        </a>
+        <a
+          href="#"
+          class="block w-3/4 mx-auto text-center px-4 py-2 rounded bg-green-500 text-white hover:bg-green-600 transition relative"
+          onclick="togglePerformaPanel(event)"
+        >
+          Performa
+          <span
+            id="performaBadgeMobile"
+            class="absolute -top-2 -right-2 bg-red-600 text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center"
+          >
+            0
+          </span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="pt-20 min-h-screen">
+      <!-- Existing sections (Slides, Services, etc.) remain unchanged -->
+      <section class="relative w-full h-[500px] overflow-hidden">
+        <!-- Slides -->
+        <div id="slides" class="relative h-full">
+          <!-- Slide 1 -->
+          <div
+            class="slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out"
+          >
+            <img
+              src="./Office/show2.jpg"
+              class="w-full h-full object-cover brightness-105 contrast-110"
+              alt="show 2"
+            />
+            <div
+              class="absolute inset-0 bg-gradient from-black/30 via-black/10 to-transparent flex flex-col justify-center items-center text-center text-black p-4"
+            >
+              <h2 class="text-3xl md:text-5xl font-bold mb-4">Office Setup</h2>
+              <p class="mb-6">The office with all the tools you need.</p>
+              <a
+                href="#explore"
+                class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg"
+                >Explore</a
+              >
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div
+            class="slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out"
+          >
+            <img
+              src="./Office/show.jpg"
+              class="w-full h-full object-cover brightness-105 contrast-110"
+              alt="Show"
+            />
+            <div
+              class="absolute inset-0 bg-gradient from-black/30 via-black/10 to-transparent flex flex-col justify-center items-center text-center text-black p-4"
+            >
+              <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                Our Technologies
+              </h2>
+              <p class="mb-6">State the art of technologies available.</p>
+              <a
+                href="#explore"
+                class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg"
+                >Explore</a
+              >
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div
+            class="slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out"
+          >
+            <img
+              src="./Office/show3.jpg"
+              class="w-full h-full object-cover brightness-105 contrast-110"
+              alt="Show 3"
+            />
+            <div
+              class="absolute inset-0 bg-gradient from-black/30 via-black/10 to-transparent flex flex-col justify-center items-center text-center text-black p-4"
+            >
+              <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                Tools Avaliable
+              </h2>
+              <p class="mb-6">
+                For every thechnical issue there is a solution.
+              </p>
+              <a
+                href="#explore"
+                class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg"
+                >Explore</a
+              >
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div
+            class="slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out"
+          >
+            <img
+              src="./Office/show4.jpg"
+              class="w-full h-full object-cover brightness-105 contrast-110"
+              alt="Show 4"
+            />
+            <div
+              class="absolute inset-0 bg-gradient from-black/30 via-black/10 to-transparent flex flex-col justify-center items-center text-center text-black p-4"
+            >
+              <h2 class="text-3xl md:text-5xl font-bold mb-4">Innovation</h2>
+              <p class="mb-6">
+                Where creativity and technology meet to create solutions.
+              </p>
+              <a
+                href="#explore"
+                class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg"
+                >Explore</a
+              >
+            </div>
+          </div>
+
+          <!-- Slide 5 -->
+          <div
+            class="slide absolute inset-0 opacity-0 transition-opacity duration-700 ease-in-out"
+          >
+            <img
+              src="./Office/show5.jpg"
+              class="w-full h-full object-cover brightness-105 contrast-110"
+              alt="Show 5"
+            />
+            <div
+              class="absolute inset-0 bg-gradient from-black/30 via-black/10 to-transparent flex flex-col justify-center items-center text-center text-white p-4"
+            >
+              <h2 class="text-3xl md:text-5xl font-bold mb-4">Our expertise</h2>
+              <p class="mb-6">
+                With experience in the field we provide the best solutions.
+              </p>
+              <a
+                href="#explore"
+                class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg"
+                >Explore</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button
+          id="prev"
+          class="absolute left-5 top-1/2 -translate-y-1/2 bg-black/50 text-white text-2xl p-2 rounded-full hover:bg-black/70 transition"
+        >
+          ❮
+        </button>
+        <button
+          id="next"
+          class="absolute right-5 top-1/2 -translate-y-1/2 bg-black/50 text-white text-2xl p-2 rounded-full hover:bg-black/70 transition"
+        >
+          ❯
+        </button>
+
+        <!-- Indicators -->
+        <div
+          id="indicators"
+          class="absolute bottom-5 left-1/2 -translate-x-1/2 flex space-x-2"
+        >
+          <!-- Dots added by JS -->
+        </div>
+      </section>
+
+      <section
+        class="bg-white py-12 px-6 relative flex items-center justify-center flex-col"
+      >
+        <div class="max-w-6xl mx-auto text-center mb-5">
+          <h2 class="text-3xl md:text-4xl mb-10 md:mb-20 font-bold md:text-3x">
+            Ourservices
+          </h2>
+        </div>
+
+        <!-- Grid of cards -->
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+        >
+          <!-- Card 1 -->
+          <div
+            class="bg-blue-500 rounded-xl shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-120 transition duration-300"
+          >
+            <img
+              src="./Images/empower.png"
+              alt="empower png"
+              class="mt-5 w-15 h-15 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-bold mb-2 text-yellow-400 text-lg font-serif">
+                Medical Empowerment
+              </h3>
+              <p class="text-white text-lg">
+                We are committed to empowering the medical community, one
+                project at a time, by providing advanced solutions tailored to
+                your needs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="bg-blue-500 rounded-xl shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-120 transition duration-300"
+          >
+            <img
+              src="./Images/Solutions.png"
+              alt="solutions png"
+              class="mt-5 w-15 h-15 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-bold mb-2 text-yellow-400 text-lg font-serif">
+                Complete Solutions
+              </h3>
+              <p class="text-white text-lg">
+                From selling and delivering high-end medical equipment to expert
+                installation and comprehensive training we ensure seamless
+                integration into your fcility.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="bg-blue-500 rounded-xl shadow-lg p-6 flex flex-col items-center text-center transform hover:scale-120 transition duration-300"
+          >
+            <img
+              src="./Images/Services.png"
+              alt="services png"
+              class="mt-5 w-15 h-15 object-cover"
+            />
+            <div class="p-6">
+              <h3 class="font-bold mb-2 text-yellow-400 text-lg font-serif">
+                After-Sales Services
+              </h3>
+              <p class="text-white text-lg">
+                Enjoy dedicated after-sales support with readily available
+                genuine spare parts, ensuring the longevity and efficiency of
+                your medical equipment.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section class="bg-gray-100 py-12 px-6">
+        <div class="max-w-7xl mx-auto text-center mb-10">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-black relative inline-block"
+          >
+            Featured Products
+            <span
+              class="absolute left-1/4 bottom-0 w-1/2 h-1 bg-black rounded-full"
+            ></span>
+          </h2>
+          <p class="text-white/80 mt-4">Choose your favorite products below</p>
+        </div>
+
+        <!-- Grid -->
+        <div
+          id="gallery"
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+        >
+          <!-- Image cards (8 visible initially) -->
+          <div
+            class="image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="1"
+          >
+            <img
+              src="./Logo/10_chemistry_machine.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">
+                Chemistry Machine
+              </h3>
+            </div>
+          </div>
+
+          <div
+            class="image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="2"
+          >
+            <img
+              src="./Logo/11_ceiling_or_light.jpeg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">
+                Ceiling OR Light
+              </h3>
+            </div>
+          </div>
+
+          <div
+            class="image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="3"
+          >
+            <img
+              src="./Logo/10_chemistry_machine.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Suction Machine</h3>
+            </div>
+          </div>
+
+          <div
+            class="image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="4"
+          >
+            <img
+              src="./Logo/13_spirometer.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Spirometer</h3>
+            </div>
+          </div>
+
+          <div
+            class="image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="5"
+          >
+            <img
+              src="./Logo/14_ultrasound.jpeg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Ultrasound</h3>
+            </div>
+          </div>
+
+          <div
+            class="image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="6"
+          >
+            <img
+              src="./Logo/14_ultrasound.jpeg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Ultrasound 2</h3>
+            </div>
+          </div>
+
+          <div
+            class="image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="7"
+          >
+            <img
+              src="./Logo/16_or_table_.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">OR Table</h3>
+            </div>
+          </div>
+
+          <div
+            class="image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="8"
+          >
+            <img
+              src="./Logo/17_infant_warmer.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Infant Warmer</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="9"
+          >
+            <img
+              src="./Logo/18_patient_monitor.webp"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Patient Monitor</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="10"
+          >
+            <img
+              src="./Logo/19_nebulizer.webp"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Nebulizer</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="11"
+          >
+            <img
+              src="./Logo/20_patient_bed.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Patient Bed</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="12"
+          >
+            <img
+              src="./Logo/22_fetal_moniotr_.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Fetal Monitor</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="13"
+          >
+            <img
+              src="./Logo/2_mobile_or_light.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">
+                Mobile OR Light 2
+              </h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="14"
+          >
+            <img
+              src="./Logo/3_ultrasound.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Ultrasound</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="15"
+          >
+            <img src="./Logo/5_cbc.jpg" class="w-full h-48 object-cover" />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">CBC Machine</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="16"
+          >
+            <img
+              src="./Logo/6_ultrasound.png"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Ultrasound 2</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="17"
+          >
+            <img
+              src="./Logo/7_oxygen_concentrator.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">
+                Oxygen Concentrator
+              </h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="18"
+          >
+            <img
+              src="./Logo/8_digital_shaker.jpeg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">Digital Shaker</h3>
+            </div>
+          </div>
+          <div
+            class="hidden image-card relative bg-white rounded-lg shadow hover:shadow-lg cursor-pointer overflow-hidden"
+            data-id="19"
+          >
+            <img
+              src="./Logo/9_mobile_or_light.jpg"
+              class="w-full h-48 object-cover"
+            />
+            <button
+              class="absolute top-2 right-2 bg-green-600 text-white w-8 h-8 flex items-center justify-center rounded-full text-lg font-bold hover:bg-green-700 transition plus-btn"
+              title="View Details"
+            >
+              +
+            </button>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg text-center">
+                Mobile OR Light 3
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- See More Button -->
+        <div class="text-center mt-8">
+          <button
+            id="toggle-images"
+            class="bg-green-600 text-black px-6 py-2 rounded-lg hover:bg-green-700 transition"
+          >
+            See More
+          </button>
+        </div>
+
+        <!-- Fullscreen Overlay -->
+        <div
+          id="overlay"
+          class="fixed hidden inset-0 bg-black bg-opacity-80 z-50 items-center justify-center"
+          onclick="hideDetails()"
+          style="z-index: 9999"
+        >
+          <div class="flex items-center justify-center h-full">
+            <div
+              class="bg-white rounded-lg shadow-lg w-11/12 md:w-3/4 lg:w-2/3 h-4/5 flex overflow-hidden"
+              onclick="event.stopPropagation()"
+            >
+              <!-- Left Side: Image -->
+              <div class="w-1/2 h-full">
+                <img
+                  id="overlayImg"
+                  src=""
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Right Side: Description -->
+              <div class="w-1/2 p-8 flex flex-col justify-center">
+                <h3 id="overlayH3" class="text-2xl font-semibold mb-2"></h3>
+                <h2
+                  id="overlayH2"
+                  class="text-xl text-gray-700 font-bold mb-4"
+                ></h2>
+                <p id="overlayP" class="text-gray-600"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section id="gallerySection" class="bg-gray-100 py-10 px-6">
+        <h2 class="text-3xl font-bold text-center mb-10">Our Gallery</h2>
+
+        <div
+          id="galleryGrid"
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
+        >
+          <!-- Image Item -->
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/bed.jpeg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              Bed on Maintainace
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/ct.jpg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              CT scan Installed
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/dental.jpeg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              Dental Setup
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/ecg.jpg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              ECG on Maintainace
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/installation.jpeg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              Installation on progress
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/mri.jpg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              MRI installed
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/or_light.jpeg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              Brand new or light
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/repair.jpeg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              While repairing the machine
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/setup.jpg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              Setup in progress
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/technical.jpeg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              On Techical support
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/test.jpeg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              Test Test Test
+            </div>
+          </div>
+          <div
+            class="relative w-64 h-64 overflow-hidden rounded-xl shadow-lg group"
+          >
+            <img
+              src="./activity/ultrasound.jpg"
+              alt="Sample"
+              class="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-110"
+            />
+
+            <!-- Overlay message -->
+            <div
+              class="absolute bottom-0 left-0 w-full h-1/2 bg-black/50 bg-opacity-60 text-white flex items-center justify-center text-lg font-semibold opacity-0 group-hover:opacity-100 translate-y-full group-hover:translate-y-0 transition-all duration-500"
+            >
+              Color dopler ultasound installed successfully
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About us -->
+      <section id="about-us" class="section">
+        <div class="container mx-auto">
+          <div
+            class="relative rounded-lg overflow-hidden shadow-md border-t border-gray-100"
+          >
+            <div
+              class="flex flex-col justify-center items-center gap-10 md:flex-row"
+            >
+              <h2
+                class="z-20 text-4xl md:text-6xl text-black max-w-md text-center md:text-left"
+              >
+                Transforming Healthcare Solutions
+              </h2>
+
+              <div class="flex flex-col gap-10 z-10">
+                <div class="flex flex-col gap-3">
+                  <h4 class="text-xl font-bold">Our Vision</h4>
+                  <p
+                    class="max-w-sm text-gray-500 text-sm border-l-4 border-gray-500 pl-4"
+                  >
+                    At Hepocrates Medical, we envision a world where healthcare
+                    is accessible, efficient, and transformative. Our mission is
+                    to empower medical professionals with cutting-edge
+                    technology and unparalleled service, ensuring that every
+                    patient receives the best care possible.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  <h4 class="text-xl font-bold text-secondary">Our Founder</h4>
+                  <p
+                    class="max-w-sm text-gray-500 text-sm border-l-4 border-secondary pl-4"
+                  >
+                    Hippocrates Medical was founded by Hippos Tesfaye, a
+                    visionary entrepreneur with a passion for healthcare
+                    innovation. With a background in biomedical engineering and
+                    years of experience in the medical device industry, Hippos
+                    recognized the need for a company that could bridge the gap
+                    between advanced medical technology and the healthcare
+                    providers who need it most.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  <h4 class="text-xl font-bold text-primary">Our Journey</h4>
+                  <p
+                    class="max-w-sm text-gray-500 text-sm border-l-4 border-primary pl-4"
+                  >
+                    Since our inception, Hepocrates Medical has been on a
+                    journey of growth and innovation. Starting as a small
+                    startup, we have expanded our reach globally, partnering
+                    with leading medical institutions and continuously enhancing
+                    our product offerings. Our commitment to excellence and
+                    customer satisfaction has been the cornerstone of our
+                    success.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <img
+              src="/static/img/bg/bg-about-us-right.png"
+              alt=""
+              class="absolute bottom-0 right-0"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Perfect Equipment Section -->
+      <section class="py-12 px-6">
+        <div
+          class="max-w-7xl h-[400px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-0 items-stretch"
+        >
+          <!-- Left Container (Text) -->
+          <div class="bg-purple-200 p-8 flex flex-col justify-center shadow-md">
+            <h2
+              class="text-3xl md:text-3xl text-center font-bold text-purple-800 mb-4"
+            >
+              Perfect Equipment With Us
+            </h2>
+            <p
+              class="text-gray-700 text-left leading-relaxed text-base md:text-lg"
+            >
+              We provide top-quality equipment and professional solutions
+              designed to meet your unique business and operational needs. With
+              years of experience, reliable service, and after-sales support, we
+              ensure you have everything you need for success. Explore our range
+              of innovative and durable products that deliver both performance
+              and precision.
+            </p>
+          </div>
+
+          <!-- Right Container (Map) -->
+          <div
+            class="relative w-full h-full overflow-hidden shadow-lg flex items-center justify-center bg-white"
+          >
+            <iframe
+              class="w-full h-full"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d85533.20501757122!2d38.7579904!3d9.0537984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2set!4v1759647820409!5m2!1sen!2set"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            >
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="py-12 px-6">
+        <div
+          id="contact"
+          class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 items-stretch"
+        >
+          <!-- Left Side: Office Image -->
+          <div class="flex justify-center items-center">
+            <img
+              src="./Office/setup office.jpeg"
+              alt="Office Setup"
+              class="shadow-lg w-full object-cover md:h-[400px]"
+            />
+          </div>
+
+          <!-- Right Side: Contact Info with gradient background -->
+          <div
+            class="bg-gradient from-purple-200 to-green-100 shadow-md p-8 flex flex-col justify-center text-center h-full"
+          >
+            <h2 class="text-3xl font-bold text-purple-900 mb-6">
+              Get in Touch
+            </h2>
+
+            <!-- Phone -->
+            <div class="flex items-center justify-center mb-4">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-green-600 mr-3"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.519 4.553a1 1 0 01-.272 1.023l-2.094 2.094a16.978 16.978 0 006.364 6.364l2.094-2.094a1 1 0 011.023-.272l4.553 1.519A1 1 0 0121 18.72V22a2 2 0 01-2 2h-1C9.163 24 2 16.837 2 8V7a2 2 0 011-1.732z"
+                />
+              </svg>
+              <span class="text-gray-800 text-lg">+250 92 2222221</span>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-center justify-center mb-4">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-green-600 mr-3"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+              <span class="text-gray-800 text-lg"
+                >info@hipposequipment.com</span
+              >
+            </div>
+
+            <!-- Address -->
+            <div class="flex items-start justify-center">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-green-600 mr-3 mt-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 11c1.104 0 2-.896 2-2s-.896-2-2-2-2 .896-2 2 .896 2 2 2zm0 0c-4.418 0-8 3.582-8 8h16c0-4.418-3.582-8-8-8z"
+                />
+              </svg>
+              <p class="text-gray-800 text-lg leading-relaxed text-center">
+                Bole Road, in front of Churchill Building, Addis Ababa, Ethiopia
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer id="footer" class="bg-black text-white">
+        <div class="container mx-auto p-6">
+          <div
+            class="flex flex-col items-center justify-between py-12 space-y-14 md:space-y-0 md:flex-row"
+          >
+            <!-- Logo -->
+            <div class="space-y-2">
+              <a href="#" class="flex items-center gap-1">
+                <img
+                  src="./Logo/Logo.png"
+                  alt="Hipocrates Medical Logo"
+                  class="h-10 md:h-12 contrast-50 border-2 border-white rounded-full"
+                />
+              </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div
+              class="space-y-6 flex flex-col items-center tracking-wide text-lg md:space-y-0 md:flex-row md:space-x-6"
+            >
+              <a
+                href="#gallery"
+                class="group flex flex-col items-center hover:text-lightBlue"
+              >
+                Products
+                <div
+                  class="w-0 border-b-2 border-bluePrimary mx-2 transition-all duration-200 group-hover:w-full"
+                ></div>
+              </a>
+              <a
+                href="#about-us"
+                class="group flex flex-col items-center hover:text-lightBlue"
+              >
+                About
+                <div
+                  class="w-0 border-b-2 border-bluePrimary mx-2 transition-all duration-200 group-hover:w-full"
+                ></div>
+              </a>
+              <a
+                href="#contact"
+                class="group flex flex-col items-center hover:text-lightBlue"
+              >
+                Contact
+                <div
+                  class="w-0 border-b-2 border-bluePrimary mx-2 transition-all duration-200 group-hover:w-full"
+                ></div>
+              </a>
+              <a
+                id="galleryBtnFooter"
+                href="#"
+                class="group flex flex-col items-center hover:text-lightBlue"
+                onclick="toggleGallery(event)"
+              >
+                Gallery
+                <div
+                  class="w-0 border-b-2 border-bluePrimary mx-2 transition-all duration-200 group-hover:w-full"
+                ></div>
+              </a>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex flex-col items-center gap-8 md:flex-row">
+              <a href="https://t.hipocrates_et" target="_blank" class="group">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  fill="#ffffff"
+                  viewBox="0 0 256 256"
+                  class="fill-white group-hover:fill-lightBlue transition-all duration-300"
+                >
+                  <path
+                    d="M236.88,26.19a9,9,0,0,0-9.16-1.57L25.06,103.93a14.22,14.22,0,0,0,2.43,27.21L80,141.45V200a15.92,15.92,0,0,0,10,14.83,15.91,15.91,0,0,0,17.51-3.73l25.32-26.26L173,220a15.88,15.88,0,0,0,10.51,4,16.3,16.3,0,0,0,5-.79,15.85,15.85,0,0,0,10.67-11.63L239.77,35A9,9,0,0,0,236.88,26.19ZM183.53,208,100.85,135.5l119-85.29Z"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="border-b border-b-slate-700"></div>
+
+          <div
+            class="flex flex-col justify-center items-center text-gray-300 pt-4 gap-3 text-sm md:flex-row"
+          >
+            <p class="flex items-center">
+              © 2025 |
+              <a href="/" class="text-secondaryLight ml-1 hover:underline"
+                >hipocrates.et</a
+              >
+            </p>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Performa Panel -->
+      <div
+        id="performaPanel"
+        class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden items-center justify-center"
+      >
+        <div
+          class="bg-white rounded-lg shadow-lg w-11/12 md:w-3/4 lg:w-2/3 h-4/5 overflow-y-auto p-6"
+          onclick="event.stopPropagation()"
+        >
+          <h2 class="text-2xl font-bold mb-4">Performa Items</h2>
+          <ul id="performaList" class="space-y-4"></ul>
+          <button
+            id="sendRequestBtn"
+            class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+            onclick="sendRequest()"
+          >
+            Send Request
+          </button>
+          <button
+            class="mt-4 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 ml-2"
+            onclick="hidePerformaPanel()"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
